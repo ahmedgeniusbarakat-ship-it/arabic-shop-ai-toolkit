@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arabic-shop-ai-toolkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Arabic small-shop AI prompt toolkit"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,3 +12,9 @@ license = {text = "MIT"}
 
 [tool.setuptools.packages.find]
 include = ["arabic_shop_ai*"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+arabic-shop-ai = "arabic_shop_ai.cli:main"

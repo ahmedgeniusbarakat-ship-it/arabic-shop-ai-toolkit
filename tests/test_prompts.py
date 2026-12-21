@@ -20,3 +20,17 @@ def test_offer_deadline():
 def test_empty_name_rejected():
     with pytest.raises(ValueError):
         build_caption_prompt(ShopProfile("", "سوهاج", "حلويات"), "كنافة", "طازة")
+
+@pytest.mark.parametrize("product,benefit", [("", "طازة"), ("كنافة", " "), ("  ", "")])
+def test_caption_rejects_empty(product, benefit):
+    with pytest.raises(ValueError):
+        build_caption_prompt(shop, product, benefit)
+
+@pytest.mark.parametrize("offer,deadline", [("", "الخميس"), ("خصم", " "), ("", "")])
+def test_offer_rejects_empty(offer, deadline):
+    with pytest.raises(ValueError):
+        build_offer_prompt(shop, offer, deadline)
+
+def test_video_rejects_empty_product():
+    with pytest.raises(ValueError):
+        build_video_script_prompt(shop, " ", 20)
